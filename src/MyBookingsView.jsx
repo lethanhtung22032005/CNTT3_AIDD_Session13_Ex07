@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {formatDateVN} from './date.js';
 
 export default function MyBookingsView() {
@@ -7,18 +7,9 @@ export default function MyBookingsView() {
   const [error, setError] = useState('');
   const [confirmTarget, setConfirmTarget] = useState(null);
   const [cancelling, setCancelling] = useState(false);
-
   const [statusFilter, setStatusFilter] = useState('all');
 
-  const visibleBookings = useMemo(
-    () => bookings.filter((booking) => statusFilter === 'all' || booking.status === statusFilter),
-    [statusFilter, loading],
-  );
-
-  const handleDelete = async (bookingId) => {
-    await fetch(`/api/bookings/${bookingId}`, {method: 'DELETE'});
-    await loadBookings();
-  };
+  const visibleBookings = bookings.filter((booking) => statusFilter === 'all' || booking.status === statusFilter);
 
   const loadBookings = useCallback(async () => {
     setLoading(true);
@@ -105,13 +96,6 @@ export default function MyBookingsView() {
                   </span>
                   {booking.seriesId && <span className="series-badge">Lặp hằng tuần</span>}
                 </div>
-                {!isBooked && (
-                  <div className="card-actions">
-                    <button type="button" className="btn-secondary" onClick={() => handleDelete(booking.id)}>
-                      Xóa
-                    </button>
-                  </div>
-                )}
                 {isBooked && (
                   <div className="card-actions">
                     <button
