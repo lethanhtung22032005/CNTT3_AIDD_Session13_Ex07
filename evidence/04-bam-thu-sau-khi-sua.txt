@@ -1,0 +1,21 @@
+1. Mở màn, lọc Tất cả
+    Họp nhóm tuần [Đã đặt] nút: Hủy lịch
+    Demo cho khách [Đã đặt] nút: Hủy lịch
+2. Lọc Đã đặt
+    Họp nhóm tuần [Đã đặt] nút: Hủy lịch
+    Demo cho khách [Đã đặt] nút: Hủy lịch
+2. Lọc Đã hủy
+    (không có thẻ nào)
+3. Đang lọc Đã đặt, hủy "Họp nhóm tuần", chưa tải lại trang
+    Demo cho khách [Đã đặt] nút: Hủy lịch
+    Trong CSDL: 1:cancelled, 2:booked
+4. Chuyển sang lọc Đã hủy
+    Họp nhóm tuần [Đã hủy] nút: không có
+5. Đang lọc Tất cả, hủy "Demo cho khách", chưa tải lại trang
+    Họp nhóm tuần [Đã hủy] nút: không có
+    Demo cho khách [Đã hủy] nút: không có
+6. Tải lại trang, lọc Tất cả
+    Họp nhóm tuần [Đã hủy] nút: không có
+    Demo cho khách [Đã hủy] nút: không có
+7. Số nút Xóa: 0
+    Trong CSDL: 1:cancelled, 2:cancelled
